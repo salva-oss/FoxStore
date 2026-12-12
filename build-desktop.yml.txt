@@ -1,0 +1,74 @@
+name: Compilar FoxStore para Windows, macOS y Linux
+
+# Solo se ejecuta a mano (workflow_dispatch) o con una etiqueta v*.
+# Compila en los servidores de GitHub y publica los instaladores en una
+# Release del repo publico salva-oss/NovaStore.
+# Sin certificado de firma (decision del dueno: solo GitHub, gratis):
+# Windows mostrara "editor desconocido" y macOS pedira abrir con clic derecho.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version a publicar, por ejemplo v4.9.0"
+        required: true
+        default: "v4.9.0"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-desktop:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: "--bundles nsis,msi"
+          - platform: macos-latest
+            args: "--target universal-apple-darwin --bundles dmg,app"
+          - platform: ubuntu-22.04
+            args: "--bundles appimage,deb,rpm"
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar dependencias de Linux
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf rpm
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm install
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        with:
+          owner: salva-oss
+          repo: NovaStore
+          tagName: ${{ inputs.version || github.ref_name }}
+          releaseName: "FoxStore ${{ inputs.version || github.ref_name }}"
+          releaseBody: |
+            FoxStore para todos los sistemas. Descarga el instalador de tu sistema:
+            - Windows: archivo .exe (o .msi). Si sale el aviso de editor desconocido, pulsa "Mas informacion" y luego "Ejecutar de todas formas".
+            - macOS: archivo .dmg. La primera vez, clic derecho sobre FoxStore y "Abrir".
+            - Linux: .AppImage (portable), .deb (Ubuntu/Debian) o .rpm (Fedora).
+            - Android/HarmonyOS: el APK de FoxStore.
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
