@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "announcement": {
+    "id": "anuncio-2026-12-12-bienvenida",
+    "title": "¡Bienvenido a FoxStore!",
+    "text": "¡Hola! Soy el zorro de FoxStore. Esta es una prueba de los anuncios de la comunidad: a partir de ahora te traeré novedades así, una sola vez, sin molestarte.",
+    "url": "",
+    "date": "2026-12-12"
+  },
+  "poll": {
+    "id": "encuesta-2026-12-12-prueba",
+    "question": "¿Qué te gustaría ver primero en FoxStore?",
+    "options": [
+      "Más programas",
+      "Comentarios y estrellas",
+      "Grupo de Telegram",
+      "Todo"
+    ],
+    "resultsUrl": ""
+  },
+  "links": {
+    "telegram": "",
+    "tiktok": "",
+    "web": "",
+    "youtube": ""
+  },
+  "notices": []
+}
