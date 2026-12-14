@@ -6,7 +6,7 @@ FoxStore es una tienda de aplicaciones y programas libres de GitHub y F-Droid, c
 
 ## Descargar
 
-- **Android / HarmonyOS:** descarga `FoxStore.apk` desde la última Release: https://github.com/salva-oss/NovaStore/releases/latest
+- **Android / HarmonyOS:** descarga `FoxStore.apk` desde la última Release: https://github.com/salva-oss/FoxStore/releases/latest
 - **Windows:** instalador `.exe` / `.msi` en la Release. Sin certificado de firma, Windows mostrará «editor desconocido» la primera vez: pulsa **Más información → Ejecutar de todas formas**.
 - **macOS:** archivo `.dmg` en la Release. La primera vez, clic derecho sobre FoxStore → **Abrir**.
 - **Linux:** `.AppImage`, `.deb` (Debian/Ubuntu) o `.rpm` (Fedora) en la Release.
